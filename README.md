@@ -1,0 +1,6 @@
+# Factory Doctor — Vibration Fault Diagnosis
+
+5-fold ensemble pipeline (**0.96857 OOF Macro-F1**) for diagnosing rotating machinery faults (`healthy`, `imbalance`, `misalignment`, `bearing_fault`, `looseness`) from 2,048 Hz accelerometer signals.
+
+## Development & Experiment Log
+- `2026-05-01` (step 002): Confirmed identical machine_type and sensor_mount distributions.
