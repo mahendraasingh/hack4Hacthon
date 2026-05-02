@@ -5,3 +5,4 @@
 ## Development & Experiment Log
 - `2026-05-01` (step 002): Confirmed identical machine_type and sensor_mount distributions.
 - `2026-05-02` (step 003): Observed elevated bearing_fault temperature_c (~49.1 C).
+- `2026-05-02` (step 004): Imbalance shows sine-like kurtosis (~-1.39); bearing_fault shows high crest (~3.55).
