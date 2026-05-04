@@ -9,3 +9,4 @@
 - `2026-05-03` (step 006): Reduced spectral leakage around non-integer shaft frequencies.
 - `2026-05-03` (step 007): Handled +/-0.5% RPM uncertainty across 1X-10X harmonics.
 - `2026-05-04` (step 008): Tracked 0.5X, 1.5X, 2.5X, 3.5X, 4.5X looseness indicators.
+- `2026-05-04` (step 009): Captured lopsided clipping in looseness signals.
