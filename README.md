@@ -12,3 +12,4 @@
 - `2026-05-04` (step 009): Captured lopsided clipping in looseness signals.
 - `2026-05-04` (step 010): Isolated high-frequency bearing ringing for envelope FFT.
 - `2026-05-05` (step 012): Computed BPFO, BPFI (+/-1X sidebands), 2xBSF, and FTF peaks/SNRs.
+- `2026-05-06` (step 013): Normalized vibration amplitudes within (machine_type, sensor_mount) groups.
