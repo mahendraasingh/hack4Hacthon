@@ -11,3 +11,4 @@
 - `2026-05-04` (step 008): Tracked 0.5X, 1.5X, 2.5X, 3.5X, 4.5X looseness indicators.
 - `2026-05-04` (step 009): Captured lopsided clipping in looseness signals.
 - `2026-05-04` (step 010): Isolated high-frequency bearing ringing for envelope FFT.
+- `2026-05-05` (step 012): Computed BPFO, BPFI (+/-1X sidebands), 2xBSF, and FTF peaks/SNRs.
