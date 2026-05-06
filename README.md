@@ -13,3 +13,4 @@
 - `2026-05-04` (step 010): Isolated high-frequency bearing ringing for envelope FFT.
 - `2026-05-05` (step 012): Computed BPFO, BPFI (+/-1X sidebands), 2xBSF, and FTF peaks/SNRs.
 - `2026-05-06` (step 013): Normalized vibration amplitudes within (machine_type, sensor_mount) groups.
+- `2026-05-06` (step 014): Achieved 0.96593 5-fold OOF Macro-F1 with l2_regularization=3.0.
