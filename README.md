@@ -15,3 +15,4 @@
 - `2026-05-06` (step 013): Normalized vibration amplitudes within (machine_type, sensor_mount) groups.
 - `2026-05-06` (step 014): Achieved 0.96593 5-fold OOF Macro-F1 with l2_regularization=3.0.
 - `2026-05-06` (step 015): Achieved 0.96702 5-fold OOF Macro-F1 with reg_lambda=5.0.
+- `2026-05-07` (step 016): Resampled FFT and envelope spectra to 0.2X-11.0X grid.
