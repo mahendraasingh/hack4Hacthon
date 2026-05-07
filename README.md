@@ -16,3 +16,4 @@
 - `2026-05-06` (step 014): Achieved 0.96593 5-fold OOF Macro-F1 with l2_regularization=3.0.
 - `2026-05-06` (step 015): Achieved 0.96702 5-fold OOF Macro-F1 with reg_lambda=5.0.
 - `2026-05-07` (step 016): Resampled FFT and envelope spectra to 0.2X-11.0X grid.
+- `2026-05-08` (step 018): 0.55 XGB + 0.15 HGB + 0.30 NN reached 0.96752 OOF Macro-F1.
