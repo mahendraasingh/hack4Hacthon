@@ -24,3 +24,4 @@
 - `2026-05-10` (step 023): Verified 2,048 Hz sampling rate and 5 fault classes.
 - `2026-05-10` (step 024): Confirmed identical machine_type and sensor_mount distributions.
 - `2026-05-11` (step 026): Imbalance shows sine-like kurtosis (~-1.39); bearing_fault shows high crest (~3.55).
+- `2026-05-11` (step 027): Added proximity features for 1X/2X/3X near 50 Hz and 100 Hz.
