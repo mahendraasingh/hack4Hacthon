@@ -30,3 +30,4 @@
 - `2026-05-12` (step 030): Tracked 0.5X, 1.5X, 2.5X, 3.5X, 4.5X looseness indicators.
 - `2026-05-13` (step 031): Captured lopsided clipping in looseness signals.
 - `2026-05-13` (step 032): Isolated high-frequency bearing ringing for envelope FFT.
+- `2026-05-13` (step 033): Separated repeating bearing knocks from isolated process knocks.
