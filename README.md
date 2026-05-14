@@ -32,3 +32,4 @@
 - `2026-05-13` (step 032): Isolated high-frequency bearing ringing for envelope FFT.
 - `2026-05-13` (step 033): Separated repeating bearing knocks from isolated process knocks.
 - `2026-05-14` (step 034): Computed BPFO, BPFI (+/-1X sidebands), 2xBSF, and FTF peaks/SNRs.
+- `2026-05-14` (step 035): Normalized vibration amplitudes within (machine_type, sensor_mount) groups.
