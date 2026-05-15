@@ -33,3 +33,4 @@
 - `2026-05-13` (step 033): Separated repeating bearing knocks from isolated process knocks.
 - `2026-05-14` (step 034): Computed BPFO, BPFI (+/-1X sidebands), 2xBSF, and FTF peaks/SNRs.
 - `2026-05-14` (step 035): Normalized vibration amplitudes within (machine_type, sensor_mount) groups.
+- `2026-05-15` (step 037): Achieved 0.96702 5-fold OOF Macro-F1 with reg_lambda=5.0.
