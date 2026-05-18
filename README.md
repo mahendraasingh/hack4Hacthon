@@ -41,3 +41,4 @@
 - `2026-05-17` (step 042): Added /api/summary, /api/machines, and /api/machine/{idx}.
 - `2026-05-18` (step 044): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
 - `2026-05-18` (step 045): Verified 2,048 Hz sampling rate and 5 fault classes.
+- `2026-05-19` (step 046): Confirmed identical machine_type and sensor_mount distributions.
