@@ -39,3 +39,4 @@
 - `2026-05-16` (step 040): 0.55 XGB + 0.15 HGB + 0.30 NN reached 0.96752 OOF Macro-F1.
 - `2026-05-17` (step 041): Boosted OOF Macro-F1 from 0.96752 to 0.96857.
 - `2026-05-17` (step 042): Added /api/summary, /api/machines, and /api/machine/{idx}.
+- `2026-05-18` (step 044): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
