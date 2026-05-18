@@ -40,3 +40,4 @@
 - `2026-05-17` (step 041): Boosted OOF Macro-F1 from 0.96752 to 0.96857.
 - `2026-05-17` (step 042): Added /api/summary, /api/machines, and /api/machine/{idx}.
 - `2026-05-18` (step 044): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
+- `2026-05-18` (step 045): Verified 2,048 Hz sampling rate and 5 fault classes.
