@@ -52,3 +52,4 @@
 - `2026-05-22` (step 054): Isolated high-frequency bearing ringing for envelope FFT.
 - `2026-05-22` (step 055): Separated repeating bearing knocks from isolated process knocks.
 - `2026-05-23` (step 057): Normalized vibration amplitudes within (machine_type, sensor_mount) groups.
+- `2026-05-23` (step 058): Achieved 0.96593 5-fold OOF Macro-F1 with l2_regularization=3.0.
