@@ -60,3 +60,4 @@
 - `2026-05-25` (step 063): Boosted OOF Macro-F1 from 0.96752 to 0.96857.
 - `2026-05-26` (step 064): Added /api/summary, /api/machines, and /api/machine/{idx}.
 - `2026-05-26` (step 065): Rendered 1X/2X/3X and BPFO/BPFI/2xBSF markers in canvas charts.
+- `2026-05-26` (step 066): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
