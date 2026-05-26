@@ -59,3 +59,4 @@
 - `2026-05-25` (step 062): 0.55 XGB + 0.15 HGB + 0.30 NN reached 0.96752 OOF Macro-F1.
 - `2026-05-25` (step 063): Boosted OOF Macro-F1 from 0.96752 to 0.96857.
 - `2026-05-26` (step 064): Added /api/summary, /api/machines, and /api/machine/{idx}.
+- `2026-05-26` (step 065): Rendered 1X/2X/3X and BPFO/BPFI/2xBSF markers in canvas charts.
