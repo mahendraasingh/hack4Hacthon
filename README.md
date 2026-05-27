@@ -61,3 +61,4 @@
 - `2026-05-26` (step 064): Added /api/summary, /api/machines, and /api/machine/{idx}.
 - `2026-05-26` (step 065): Rendered 1X/2X/3X and BPFO/BPFI/2xBSF markers in canvas charts.
 - `2026-05-26` (step 066): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
+- `2026-05-27` (step 067): Verified 2,048 Hz sampling rate and 5 fault classes.
