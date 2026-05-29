@@ -66,3 +66,4 @@
 - `2026-05-28` (step 069): Observed elevated bearing_fault temperature_c (~49.1 C).
 - `2026-05-28` (step 070): Imbalance shows sine-like kurtosis (~-1.39); bearing_fault shows high crest (~3.55).
 - `2026-05-29` (step 072): Reduced spectral leakage around non-integer shaft frequencies.
+- `2026-05-29` (step 073): Handled +/-0.5% RPM uncertainty across 1X-10X harmonics.
