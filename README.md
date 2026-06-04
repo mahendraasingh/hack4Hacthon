@@ -80,3 +80,4 @@
 - `2026-06-03` (step 084): 0.55 XGB + 0.15 HGB + 0.30 NN reached 0.96752 OOF Macro-F1.
 - `2026-06-03` (step 085): Boosted OOF Macro-F1 from 0.96752 to 0.96857.
 - `2026-06-04` (step 087): Rendered 1X/2X/3X and BPFO/BPFI/2xBSF markers in canvas charts.
+- `2026-06-04` (step 088): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
