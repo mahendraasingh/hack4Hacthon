@@ -84,3 +84,4 @@
 - `2026-06-04` (step 089): Verified 2,048 Hz sampling rate and 5 fault classes.
 - `2026-06-05` (step 090): Confirmed identical machine_type and sensor_mount distributions.
 - `2026-06-05` (step 091): Observed elevated bearing_fault temperature_c (~49.1 C).
+- `2026-06-06` (step 092): Imbalance shows sine-like kurtosis (~-1.39); bearing_fault shows high crest (~3.55).
