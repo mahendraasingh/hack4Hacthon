@@ -88,3 +88,4 @@
 - `2026-06-06` (step 093): Added proximity features for 1X/2X/3X near 50 Hz and 100 Hz.
 - `2026-06-06` (step 094): Reduced spectral leakage around non-integer shaft frequencies.
 - `2026-06-07` (step 095): Handled +/-0.5% RPM uncertainty across 1X-10X harmonics.
+- `2026-06-07` (step 096): Tracked 0.5X, 1.5X, 2.5X, 3.5X, 4.5X looseness indicators.
