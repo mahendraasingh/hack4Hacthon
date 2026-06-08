@@ -90,3 +90,4 @@
 - `2026-06-07` (step 095): Handled +/-0.5% RPM uncertainty across 1X-10X harmonics.
 - `2026-06-07` (step 096): Tracked 0.5X, 1.5X, 2.5X, 3.5X, 4.5X looseness indicators.
 - `2026-06-08` (step 097): Captured lopsided clipping in looseness signals.
+- `2026-06-08` (step 098): Isolated high-frequency bearing ringing for envelope FFT.
