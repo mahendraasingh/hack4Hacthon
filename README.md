@@ -93,3 +93,4 @@
 - `2026-06-08` (step 098): Isolated high-frequency bearing ringing for envelope FFT.
 - `2026-06-08` (step 099): Separated repeating bearing knocks from isolated process knocks.
 - `2026-06-09` (step 100): Computed BPFO, BPFI (+/-1X sidebands), 2xBSF, and FTF peaks/SNRs.
+- `2026-06-10` (step 102): Achieved 0.96593 5-fold OOF Macro-F1 with l2_regularization=3.0.
