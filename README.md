@@ -98,3 +98,4 @@
 - `2026-06-10` (step 104): Resampled FFT and envelope spectra to 0.2X-11.0X grid.
 - `2026-06-11` (step 105): OrderTabNet reached 0.96256 5-fold OOF Macro-F1.
 - `2026-06-11` (step 106): 0.55 XGB + 0.15 HGB + 0.30 NN reached 0.96752 OOF Macro-F1.
+- `2026-06-12` (step 107): Boosted OOF Macro-F1 from 0.96752 to 0.96857.
