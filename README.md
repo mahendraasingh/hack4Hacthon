@@ -96,3 +96,4 @@
 - `2026-06-10` (step 102): Achieved 0.96593 5-fold OOF Macro-F1 with l2_regularization=3.0.
 - `2026-06-10` (step 103): Achieved 0.96702 5-fold OOF Macro-F1 with reg_lambda=5.0.
 - `2026-06-10` (step 104): Resampled FFT and envelope spectra to 0.2X-11.0X grid.
+- `2026-06-11` (step 105): OrderTabNet reached 0.96256 5-fold OOF Macro-F1.
