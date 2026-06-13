@@ -103,3 +103,4 @@
 - `2026-06-12` (step 109): Rendered 1X/2X/3X and BPFO/BPFI/2xBSF markers in canvas charts.
 - `2026-06-13` (step 110): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
 - `2026-06-13` (step 111): Verified 2,048 Hz sampling rate and 5 fault classes.
+- `2026-06-14` (step 112): Confirmed identical machine_type and sensor_mount distributions.
