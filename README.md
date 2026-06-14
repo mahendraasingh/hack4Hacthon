@@ -104,3 +104,4 @@
 - `2026-06-13` (step 110): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
 - `2026-06-13` (step 111): Verified 2,048 Hz sampling rate and 5 fault classes.
 - `2026-06-14` (step 112): Confirmed identical machine_type and sensor_mount distributions.
+- `2026-06-14` (step 113): Observed elevated bearing_fault temperature_c (~49.1 C).
