@@ -106,3 +106,4 @@
 - `2026-06-14` (step 112): Confirmed identical machine_type and sensor_mount distributions.
 - `2026-06-14` (step 113): Observed elevated bearing_fault temperature_c (~49.1 C).
 - `2026-06-14` (step 114): Imbalance shows sine-like kurtosis (~-1.39); bearing_fault shows high crest (~3.55).
+- `2026-06-15` (step 115): Added proximity features for 1X/2X/3X near 50 Hz and 100 Hz.
