@@ -109,3 +109,4 @@
 - `2026-06-15` (step 115): Added proximity features for 1X/2X/3X near 50 Hz and 100 Hz.
 - `2026-06-15` (step 117): Handled +/-0.5% RPM uncertainty across 1X-10X harmonics.
 - `2026-06-16` (step 118): Tracked 0.5X, 1.5X, 2.5X, 3.5X, 4.5X looseness indicators.
+- `2026-06-16` (step 119): Captured lopsided clipping in looseness signals.
