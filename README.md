@@ -112,3 +112,4 @@
 - `2026-06-16` (step 119): Captured lopsided clipping in looseness signals.
 - `2026-06-17` (step 120): Isolated high-frequency bearing ringing for envelope FFT.
 - `2026-06-17` (step 121): Separated repeating bearing knocks from isolated process knocks.
+- `2026-06-17` (step 122): Computed BPFO, BPFI (+/-1X sidebands), 2xBSF, and FTF peaks/SNRs.
