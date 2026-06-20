@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factory Doctor — Vibration Fault Diagnosis</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --border: #232e42;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --healthy: #22c55e;
+      --imbalance: #f59e0b;
+      --misalignment: #a855f7;
+      --bearing_fault: #ef4444;
+      --looseness: #ec4899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .main-grid { display: grid; grid-template-columns: 420px 1fr; gap: 18px; }
+    @media (max-width: 1050px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .filter-row { display: flex; gap: 8px; }
+    input, select {
+      width: 100%; background: #0d131d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px; font-size: 0.85rem;
+    }
+    .machine-list { max-height: 600px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .machine-item {
+      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0f1520; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .machine-item:hover, .machine-item.active { border-color: var(--accent); background: #162032; }
+    .machine-id { font-weight: 600; font-size: 0.9rem; }
+    .machine-sub { font-size: 0.76rem; color: var(--muted); }
+    .pill {
+      font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .pill-healthy { background: rgba(34,197,94,0.15); color: var(--healthy); }
+    .pill-imbalance { background: rgba(245,158,11,0.15); color: var(--imbalance); }
+    .pill-misalignment { background: rgba(168,85,247,0.15); color: var(--misalignment); }
+    .pill-bearing_fault { background: rgba(239,68,68,0.15); color: var(--bearing_fault); }
+    .pill-looseness { background: rgba(236,72,153,0.15); color: var(--looseness); }
+
+    .detail-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .meta-box { background: #0d131d; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .meta-box .k { font-size: 0.72rem; color: var(--muted); }
+    .meta-box .v { font-size: 0.92rem; font-weight: 600; }
+
+    .prob-bars { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .prob-row { display: grid; grid-template-columns: 120px 1fr 56px; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .bar-bg { background: #0d131d; height: 10px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+
+    .charts { display: flex; flex-direction: column; gap: 14px; }
+    .chart-box { background: #0d131d; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .chart-title { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    canvas { width: 100%; height: 150px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🩺⚙️ Factory Doctor <span class="badge">5-Fold Ensemble · 0.96857 OOF Macro-F1</span></h1>
+      <div class="kpi-sub" id="totalInfo">Loading dataset...</div>
+    </header>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="main-grid">
+      <div class="card">
+        <div class="filters">
+          <input id="searchId" type="text" placeholder="Search Machine ID (e.g. FX7952652)..." />
+          <div class="filter-row">
+            <select id="filterLabel">
+              <option value="">All Predictions</option>
+              <option value="healthy">healthy</option>
+              <option value="imbalance">imbalance</option>
+              <option value="misalignment">misalignment</option>
+              <option value="bearing_fault">bearing_fault</option>
+              <option value="looseness">looseness</option>
+            </select>
+            <select id="filterType">
+              <option value="">All Machine Types</option>
+              <option value="pump">pump</option>
+              <option value="fan">fan</option>
+              <option value="compressor">compressor</option>
+              <option value="conveyor_motor">conveyor_motor</option>
+            </select>
+          </div>
+        </div>
+        <div class="kpi-sub" id="listCount" style="margin-bottom: 8px;"></div>
+        <div class="machine-list" id="machineList"></div>
+      </div>
+
+      <div class="card" id="detailPanel">
+        <div class="detail-header">
+          <div>
+            <h2 id="dId">Select a machine</h2>
+            <div class="kpi-sub" id="dSub"></div>
+          </div>
+          <div id="dPredPill"></div>
+        </div>
+        <div class="meta-grid" id="metaGrid"></div>
+        <div class="prob-bars" id="probBars"></div>
+        <div class="charts">
+          <div class="chart-box">
+            <div class="chart-title"><span>Time-Domain Waveform (first 0.25s, in g)</span><span id="waveInfo"></span></div>
+            <canvas id="waveCanvas" width="820" height="150"></canvas>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title"><span>Hann-Windowed FFT Spectrum (0–500 Hz)</span><span id="specMarkers"></span></div>
+            <canvas id="specCanvas" width="820" height="150"></canvas>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title"><span>400–1000 Hz Bandpass Envelope Spectrum (0–300 Hz)</span><span id="envMarkers"></span></div>
+            <canvas id="envCanvas" width="820" height="150"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLORS = {
+      healthy: '#22c55e',
+      imbalance: '#f59e0b',
+      misalignment: '#a855f7',
+      bearing_fault: '#ef4444',
+      looseness: '#ec4899'
+    };
+    let selectedIdx = 0;
+
+    async function loadSummary() {
+      const res = await fetch('/api/summary');
+      const data = await res.json();
+      document.getElementById('totalInfo').textContent = `${data.total_test_machines.toLocaleString()} Test Machines · Live Ensemble Predictions`;
+      const kpi = document.getElementById('kpiGrid');
+      kpi.innerHTML = `
+        <div class="card">
+          <div class="kpi-label">Ensemble 5-Fold OOF F1</div>
+          <div class="kpi-val" style="color: var(--accent)">${data.cv_scores['Ensemble (Blended + Tuned)'].toFixed(5)}</div>
+          <div class="kpi-sub">XGB 0.9670 · HGB 0.9659 · NN 0.9626</div>
+        </div>
+        ${Object.entries(data.class_counts).map(([cls, cnt]) => `
+          <div class="card">
+            <div class="kpi-label">${cls}</div>
+            <div class="kpi-val" style="color: ${COLORS[cls]}">${cnt.toLocaleString()}</div>
+            <div class="kpi-sub">${((cnt / data.total_test_machines) * 100).toFixed(1)}% of test set</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    async function loadMachines() {
+      const q = document.getElementById('searchId').value;
+      const label = document.getElementById('filterLabel').value;
+      const machine_type = document.getElementById('filterType').value;
+      const params = new URLSearchParams({ q, label, machine_type, limit: 60 });
+      const res = await fetch(`/api/machines?${params}`);
+      const data = await res.json();
+      document.getElementById('listCount').textContent = `Showing ${data.items.length} of ${data.total.toLocaleString()} machines`;
+      const list = document.getElementById('machineList');
+      list.innerHTML = data.items.map(m => `
+        <div class="machine-item ${m.idx === selectedIdx ? 'active' : ''}" onclick="selectMachine(${m.idx})">
+          <div>
+            <div class="machine-id">${m.id}</div>
+            <div class="machine-sub">${m.machine_type} · ${m.rpm} rpm · ${m.sensor_mount}</div>
+          </div>
+          <div style="text-align:right">
+            <span class="pill pill-${m.pred_label}">${m.pred_label}</span>
+            <div class="machine-sub">${(m.confidence * 100).toFixed(1)}%</div>
+          </div>
+        </div>
+      `).join('');
+      if (data.items.length > 0 && !data.items.some(i => i.idx === selectedIdx)) {
+        selectMachine(data.items[0].idx);
+      }
+    }
+
+    function drawLineChart(canvasId, data, color, markers = []) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const pad = 8;
+      const minV = Math.min(...data, 0);
+      const maxV = Math.max(...data, 1e-5);
+      const range = maxV - minV || 1;
+
+      // Markers
+      markers.forEach(mk => {
+        if (mk.x >= 0 && mk.x < data.length) {
+          const px = (mk.x / (data.length - 1)) * (W - 2 * pad) + pad;
+          ctx.strokeStyle = mk.color;
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(px, pad);
+          ctx.lineTo(px, H - pad);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = mk.color;
+          ctx.font = '11px Inter, sans-serif';
+          ctx.fillText(mk.label, px + 3, 16);
+        }
+      });
+
+      // Line
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      data.forEach((v, i) => {
+        const px = (i / (data.length - 1)) * (W - 2 * pad) + pad;
+        const py = H - pad - ((v - minV) / range) * (H - 2 * pad);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    }
+
+    async function selectMachine(idx) {
+      selectedIdx = idx;
+      document.querySelectorAll('.machine-item').forEach(el => el.classList.remove('active'));
+      const res = await fetch(`/api/machine/${idx}`);
+      const d = await res.json();
+      const m = d.meta;
+
+      document.getElementById('dId').textContent = `${m.id} (#${m.idx})`;
+      document.getElementById('dSub').textContent = `${m.machine_type} · ${m.rpm} rpm (${m.f1_hz} Hz) · ${m.sensor_mount}`;
+      document.getElementById('dPredPill').innerHTML = `<span class="pill pill-${m.pred_label}" style="font-size:0.9rem;padding:6px 14px;">${m.pred_label} (${(m.confidence*100).toFixed(1)}%)</span>`;
+
+      document.getElementById('metaGrid').innerHTML = [
+        ['Bearing', m.bearing_model],
+        ['Load', `${m.load_pct}%`],
+        ['Power', `${m.power_kw} kW`],
+        ['Temp', `${m.temperature_c} °C`],
+        ['Age', `${m.age_years} yrs`],
+        ['1X / 2X', `${d.markers['1X']} / ${d.markers['2X']} Hz`],
+      ].map(([k, v]) => `<div class="meta-box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+      const probs = d.probs.ensemble;
+      document.getElementById('probBars').innerHTML = Object.entries(probs)
+        .sort((a, b) => b[1] - a[1])
+        .map(([cls, p]) => `
+          <div class="prob-row">
+            <span>${cls}</span>
+            <div class="bar-bg"><div class="bar-fill" style="width:${(p*100).toFixed(1)}%;background:${COLORS[cls]}"></div></div>
+            <span style="text-align:right">${(p*100).toFixed(1)}%</span>
+          </div>
+        `).join('');
+
+      drawLineChart('waveCanvas', d.waveform, '#38bdf8');
+      document.getElementById('specMarkers').textContent = `1X=${d.markers['1X']}Hz · 2X=${d.markers['2X']}Hz · 3X=${d.markers['3X']}Hz`;
+      drawLineChart('specCanvas', d.spectrum, '#e2e8f0', [
+        { x: d.markers['1X'], label: '1X', color: '#f59e0b' },
+        { x: d.markers['2X'], label: '2X', color: '#a855f7' },
+        { x: d.markers['3X'], label: '3X', color: '#ec4899' },
+      ]);
+      document.getElementById('envMarkers').textContent = `BPFO=${d.markers.bpfo}Hz · BPFI=${d.markers.bpfi}Hz · 2×BSF=${d.markers.bsf2}Hz`;
+      drawLineChart('envCanvas', d.env_spectrum, '#fb7185', [
+        { x: d.markers.bpfo, label: 'BPFO', color: '#ef4444' },
+        { x: d.markers.bpfi, label: 'BPFI', color: '#f97316' },
+        { x: d.markers.bsf2, label: '2×BSF', color: '#eab308' },
+      ]);
+    }
+
+    document.getElementById('searchId').addEventListener('input', loadMachines);
+    document.getElementById('filterLabel').addEventListener('change', loadMachines);
+    document.getElementById('filterType').addEventListener('change', loadMachines);
+
+    loadSummary();
+    loadMachines().then(() => selectMachine(0));
+  </script>
+</body>
+</html>
+
