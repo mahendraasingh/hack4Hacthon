@@ -121,3 +121,4 @@
 - `2026-06-20` (step 128): 0.55 XGB + 0.15 HGB + 0.30 NN reached 0.96752 OOF Macro-F1.
 - `2026-06-21` (step 130): Added /api/summary, /api/machines, and /api/machine/{idx}.
 - `2026-06-21` (step 131): Rendered 1X/2X/3X and BPFO/BPFI/2xBSF markers in canvas charts.
+- `2026-06-21` (step 132): Verified 10,000 rows, zero NaNs, and exact sample_submission ID order.
