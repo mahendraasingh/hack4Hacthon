@@ -132,3 +132,4 @@
 - `2026-06-25` (step 140): Tracked 0.5X, 1.5X, 2.5X, 3.5X, 4.5X looseness indicators.
 - `2026-06-25` (step 142): Isolated high-frequency bearing ringing for envelope FFT.
 - `2026-06-26` (step 143): Separated repeating bearing knocks from isolated process knocks.
+- `2026-06-26` (step 144): Computed BPFO, BPFI (+/-1X sidebands), 2xBSF, and FTF peaks/SNRs.
