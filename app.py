@@ -6,7 +6,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 import uvicorn
 
-from inference import LivePredictor, explain_physics, simulate_signal, CLASSES, FS
+from inference import LivePredictor, explain_physics, prescribe_fix, simulate_signal, CLASSES, FS
 
 DATA = "d:/hack4hack"
 WEIGHTS = (0.55, 0.15, 0.30)
@@ -185,17 +185,30 @@ def get_machine(idx: int):
         "disagree": bool(row["disagree"]),
     }
 
-    physics = explain_physics(F_test.iloc[idx].to_dict(), meta_dict, bearings_df)
+    f_row = F_test.iloc[idx].to_dict()
+    physics = explain_physics(f_row, meta_dict, bearings_df)
+    fix_plan = prescribe_fix(meta_dict["pred_label"], meta_dict["confidence"], f_row, meta_dict)
 
     return {
         "meta": meta_dict,
         "markers": markers,
         "probs": probs,
         "physics": physics,
+        "fix_plan": fix_plan,
         "waveform": np.round(x[:512], 5).tolist(),
         "spectrum": np.round(spec[:500], 5).tolist(),
         "env_spectrum": np.round(env_spec[:300], 5).tolist(),
     }
+
+
+@app.get("/api/stream_tick")
+def stream_tick(fault_bias: str = Query("", description="Optional fault filter for live stream demo")):
+    """Sample a machine packet from the live factory stream with full diagnosis & fix prescription."""
+    df = test_df if not fault_bias else test_df[test_df["pred_label"] == fault_bias]
+    if len(df) == 0:
+        df = test_df
+    idx = int(df.sample(n=1).iloc[0]["idx"])
+    return get_machine(idx)
 
 
 @app.post("/api/simulate")

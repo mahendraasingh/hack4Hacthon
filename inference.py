@@ -92,6 +92,7 @@ class LivePredictor:
 
         row_f = feats.iloc[0].to_dict()
         physics = explain_physics(row_f, meta_dict, self.bearings_df)
+        fix_plan = prescribe_fix(CLASSES[pred_idx], float(probs[pred_idx]), row_f, meta_dict)
 
         x_zm = x[0] - x[0].mean()
         spec = np.abs(np.fft.rfft(x_zm * self.win)) / self.scale
@@ -107,6 +108,7 @@ class LivePredictor:
             "confidence": round(float(probs[pred_idx]), 4),
             "probs": {c: round(float(probs[i]), 4) for i, c in enumerate(CLASSES)},
             "physics": physics,
+            "fix_plan": fix_plan,
             "markers": {
                 "1X": round(f1, 2),
                 "2X": round(2 * f1, 2),
@@ -160,6 +162,77 @@ def explain_physics(f: dict, meta: dict, bearings_df: pd.DataFrame) -> dict:
         },
     ]
     return {"indicators": indicators, "hum_overlap": hum_overlap}
+
+
+def prescribe_fix(label: str, confidence: float, f: dict, meta: dict) -> dict:
+    """Generate actionable maintenance & repair prescription based on fault, machine, and severity."""
+    mtype = meta.get("machine_type", "machine")
+    bmodel = meta.get("bearing_model", "bearing")
+    temp = float(meta.get("temperature_c", 45.0))
+    rms_z = float(f.get("rms_grp_z", 0.0))
+
+    if label == "healthy":
+        return {
+            "urgency": "NORMAL",
+            "sla": "Routine Monitoring",
+            "title": "Machine Operating Within Normal Baseline",
+            "actions": [
+                f"Continue standard 2,048 Hz periodic vibration logging on {mtype}.",
+                "No mechanical intervention required.",
+            ],
+        }
+
+    if label == "bearing_fault":
+        urgency = "CRITICAL" if (temp > 52.0 or f.get("env_bearing_max_snr", 0) > 4.0) else "HIGH"
+        return {
+            "urgency": urgency,
+            "sla": "Inspect within 12–24h" if urgency == "CRITICAL" else "Schedule within 48h",
+            "title": f"Bearing Raceway/Ball Damage ({bmodel})",
+            "actions": [
+                f"Inspect and replace {bmodel} bearing (housing temp {temp:.1f}°C).",
+                "Check lubrication contamination and grease condition.",
+                "Verify post-repair 400–1000 Hz envelope RMS returns to baseline.",
+            ],
+        }
+
+    if label == "looseness":
+        urgency = "HIGH" if rms_z > 1.2 else "MEDIUM"
+        return {
+            "urgency": urgency,
+            "sla": "Torque & Inspect within 24–48h",
+            "title": "Structural / Mechanical Looseness",
+            "actions": [
+                f"Check and re-torque {mtype} baseplate anchor bolts and frame mounts.",
+                "Inspect bearing housing fit, shaft keyway, and foundation for cracks.",
+                "Confirm 4X–10X harmonics and half-orders (0.5X, 1.5X) drop after tightening.",
+            ],
+        }
+
+    if label == "misalignment":
+        urgency = "HIGH" if f.get("ratio_2x_1x", 0) > 0.7 else "MEDIUM"
+        return {
+            "urgency": urgency,
+            "sla": "Re-align within 72h",
+            "title": "Shaft / Coupling Misalignment",
+            "actions": [
+                f"Perform laser shaft alignment between motor and {mtype} coupling.",
+                "Check for soft-foot on motor feet and thermal growth compensation.",
+                "Verify 2X/1X amplitude ratio drops below 0.35 after alignment.",
+            ],
+        }
+
+    # imbalance
+    urgency = "HIGH" if rms_z > 1.5 else "MEDIUM"
+    return {
+        "urgency": urgency,
+        "sla": "Balance within 72h",
+        "title": "Rotor Mass Imbalance",
+        "actions": [
+            f"Clean material buildup (dirt/scale) on {mtype} rotor/impeller/blades.",
+            "Perform single-plane or two-plane trim balancing at running speed (1X).",
+            "Re-measure 1X amplitude to confirm return to normal group baseline.",
+        ],
+    }
 
 
 def simulate_signal(
