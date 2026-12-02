@@ -153,3 +153,5 @@
   - Real-time 242-feature extraction, group z-score normalization, XGBoost inference, and automated physics-based fault explanations (`1X`, `2X/1X`, `4X-10X` & half-orders, `400-1000 Hz` Hilbert envelope `BPFO/BPFI/2xBSF/FTF`, knock repeatability, and `50/100 Hz` hum check).
 - **Multi-Tab Web Dashboard (`app.py`, `static/index.html`):**
   - Run `python app.py` and open `http://127.0.0.1:8000` for **Machine Inspector**, **Fleet Analytics**, and **Live Fault Simulator** (`/api/simulate`, `/api/predict`).
+- **Live Factory Stream & Maintenance Fix Prescriptions (`inference.py`, `app.py`, `static/index.html`):**
+  - Real-time `/api/stream_tick` telemetry stream with Copper/Emerald industrial UI, urgency-tiered maintenance checklists (`CRITICAL`, `HIGH`, `MEDIUM`, `NORMAL`), and live fault injection & diagnosis.
