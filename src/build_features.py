@@ -1,10 +1,12 @@
+import os
 import time
 import numpy as np
 import pandas as pd
 from features import extract_features
 
 t0 = time.time()
-DATA = "d:/hack4hack"
+SRC = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(SRC), "data")
 X_train_raw = np.load(f"{DATA}/train_vibration.npy")
 X_test_raw = np.load(f"{DATA}/test_vibration.npy")
 train_df = pd.read_csv(f"{DATA}/train_machines.csv")
@@ -37,7 +39,7 @@ for col in norm_cols:
     F_train[f"{col}_grp_z"] = ((F_train[col].values - tr_mean) / tr_std).astype(np.float32)
     F_test[f"{col}_grp_z"] = ((F_test[col].values - te_mean) / te_std).astype(np.float32)
 
-F_train.to_pickle(f"{DATA}/F_train.pkl")
-F_test.to_pickle(f"{DATA}/F_test.pkl")
+F_train.to_pickle(f"{SRC}/F_train.pkl")
+F_test.to_pickle(f"{SRC}/F_test.pkl")
 print(f"Saved F_train.pkl {F_train.shape} and F_test.pkl {F_test.shape} in {time.time()-t0:.1f}s")
 

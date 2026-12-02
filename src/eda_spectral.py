@@ -1,8 +1,10 @@
+import os
 import numpy as np
 import pandas as pd
 from scipy import signal
 
-DATA = "d:/hack4hack"
+SRC = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(SRC), "data")
 X_train = np.load(f"{DATA}/train_vibration.npy").astype(np.float32)
 train = pd.read_csv(f"{DATA}/train_machines.csv")
 bearings = pd.read_csv(f"{DATA}/bearings.csv")

@@ -8,9 +8,10 @@ import xgboost as xgb
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import f1_score, classification_report, confusion_matrix
 
-DATA = "d:/hack4hack"
-F_train = pd.read_pickle(f"{DATA}/F_train.pkl")
-F_test = pd.read_pickle(f"{DATA}/F_test.pkl")
+SRC = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(SRC), "data")
+F_train = pd.read_pickle(f"{SRC}/F_train.pkl")
+F_test = pd.read_pickle(f"{SRC}/F_test.pkl")
 train_df = pd.read_csv(f"{DATA}/train_machines.csv")
 
 CLASSES = sorted(train_df["label"].unique())
@@ -59,6 +60,6 @@ print(f"\n=== XGBoost 5-Fold OOF Macro-F1: {xgb_f1:.5f} (total {time.time()-t0:.
 print(classification_report(y, oof_xgb.argmax(1), target_names=CLASSES, digits=4), flush=True)
 print("Confusion matrix:\n", confusion_matrix(y, oof_xgb.argmax(1)), flush=True)
 
-np.save(f"{DATA}/oof_xgb.npy", oof_xgb)
-np.save(f"{DATA}/test_xgb.npy", test_xgb)
+np.save(f"{SRC}/oof_xgb.npy", oof_xgb)
+np.save(f"{SRC}/test_xgb.npy", test_xgb)
 

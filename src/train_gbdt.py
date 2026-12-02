@@ -9,9 +9,10 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import f1_score, classification_report, confusion_matrix
 
-DATA = "d:/hack4hack"
-F_train = pd.read_pickle(f"{DATA}/F_train.pkl")
-F_test = pd.read_pickle(f"{DATA}/F_test.pkl")
+SRC = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(SRC), "data")
+F_train = pd.read_pickle(f"{SRC}/F_train.pkl")
+F_test = pd.read_pickle(f"{SRC}/F_test.pkl")
 train_df = pd.read_csv(f"{DATA}/train_machines.csv")
 
 CLASSES = sorted(train_df["label"].unique())
@@ -62,8 +63,8 @@ print(f"\n=== XGBoost 5-Fold OOF Macro-F1: {xgb_f1:.5f} (elapsed {time.time()-t0
 print(classification_report(y, oof_xgb.argmax(1), target_names=CLASSES, digits=4))
 print("Confusion matrix:\n", confusion_matrix(y, oof_xgb.argmax(1)))
 
-np.save(f"{DATA}/oof_xgb.npy", oof_xgb)
-np.save(f"{DATA}/test_xgb.npy", test_xgb)
+np.save(f"{SRC}/oof_xgb.npy", oof_xgb)
+np.save(f"{SRC}/test_xgb.npy", test_xgb)
 
 # Top 20 feature importances from last fold
 imp = pd.Series(model.feature_importances_, index=F_train.columns).sort_values(ascending=False)
@@ -99,8 +100,8 @@ for fold, (tr_idx, va_idx) in enumerate(skf.split(F_train, y)):
 hgb_f1 = f1_score(y, oof_hgb.argmax(1), average="macro")
 print(f"\n=== HistGBDT 5-Fold OOF Macro-F1: {hgb_f1:.5f} (elapsed {time.time()-t1:.1f}s) ===")
 
-np.save(f"{DATA}/oof_hgb.npy", oof_hgb)
-np.save(f"{DATA}/test_hgb.npy", test_hgb)
+np.save(f"{SRC}/oof_hgb.npy", oof_hgb)
+np.save(f"{SRC}/test_hgb.npy", test_hgb)
 
 blend_f1 = f1_score(y, (0.6 * oof_xgb + 0.4 * oof_hgb).argmax(1), average="macro")
 print(f"\n=== XGB+HGB Blend OOF Macro-F1: {blend_f1:.5f} ===")

@@ -13,15 +13,16 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import f1_score, classification_report
 
 torch.set_num_threads(4)
-DATA = "d:/hack4hack"
+SRC = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(SRC), "data")
 FS = 2048
 
 t0 = time.time()
 print("Loading data and computing order-resampled spectral tensors...", flush=True)
 X_train_raw = np.load(f"{DATA}/train_vibration.npy").astype(np.float32)
 X_test_raw = np.load(f"{DATA}/test_vibration.npy").astype(np.float32)
-F_train = pd.read_pickle(f"{DATA}/F_train.pkl").values.astype(np.float32)
-F_test = pd.read_pickle(f"{DATA}/F_test.pkl").values.astype(np.float32)
+F_train = pd.read_pickle(f"{SRC}/F_train.pkl").values.astype(np.float32)
+F_test = pd.read_pickle(f"{SRC}/F_test.pkl").values.astype(np.float32)
 train_df = pd.read_csv(f"{DATA}/train_machines.csv")
 test_df = pd.read_csv(f"{DATA}/test_machines.csv")
 
@@ -174,5 +175,5 @@ nn_f1 = f1_score(y, oof_nn.argmax(1), average="macro")
 print(f"\n=== OrderTabNet 5-Fold OOF Macro-F1: {nn_f1:.5f} (total {time.time()-t0:.1f}s) ===", flush=True)
 print(classification_report(y, oof_nn.argmax(1), target_names=CLASSES, digits=4), flush=True)
 
-np.save(f"{DATA}/oof_nn.npy", oof_nn)
-np.save(f"{DATA}/test_nn.npy", test_nn)
+np.save(f"{SRC}/oof_nn.npy", oof_nn)
+np.save(f"{SRC}/test_nn.npy", test_nn)

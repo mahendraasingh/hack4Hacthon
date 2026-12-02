@@ -7,8 +7,9 @@ import xgboost as xgb
 from scipy import signal
 from features import extract_features, FS
 
-DATA = "d:/hack4hack"
-MODELS_DIR = f"{DATA}/models"
+SRC = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(SRC), "data")
+MODELS_DIR = os.path.join(SRC, "models")
 os.makedirs(MODELS_DIR, exist_ok=True)
 
 CLASSES = ["bearing_fault", "healthy", "imbalance", "looseness", "misalignment"]
@@ -20,7 +21,7 @@ NORM_COLS = [
 
 def train_and_export_live_model():
     t0 = time.time()
-    F_train = pd.read_pickle(f"{DATA}/F_train.pkl")
+    F_train = pd.read_pickle(f"{SRC}/F_train.pkl")
     train_df = pd.read_csv(f"{DATA}/train_machines.csv")
     cls_to_idx = {c: i for i, c in enumerate(CLASSES)}
     y = train_df["label"].map(cls_to_idx).values

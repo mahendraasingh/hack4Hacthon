@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import pandas as pd
 from scipy import signal
@@ -8,7 +9,8 @@ import uvicorn
 
 from inference import LivePredictor, explain_physics, prescribe_fix, simulate_signal, CLASSES, FS
 
-DATA = "d:/hack4hack"
+SRC = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(SRC), "data")
 WEIGHTS = (0.55, 0.15, 0.30)
 MULTS = np.array([1.27, 0.77, 0.982, 1.146, 1.21], dtype=np.float32)
 
@@ -17,13 +19,13 @@ app = FastAPI(title="Factory Doctor — Advanced Vibration Fault Diagnosis")
 # Load datasets, cached features, and OOF/test probabilities
 test_df = pd.read_csv(f"{DATA}/test_machines.csv")
 bearings_df = pd.read_csv(f"{DATA}/bearings.csv")
-sub_df = pd.read_csv(f"{DATA}/submission.csv")
+sub_df = pd.read_csv(f"{SRC}/submission.csv")
 X_test = np.load(f"{DATA}/test_vibration.npy").astype(np.float32)
-F_test = pd.read_pickle(f"{DATA}/F_test.pkl")
+F_test = pd.read_pickle(f"{SRC}/F_test.pkl")
 
-test_xgb = np.load(f"{DATA}/test_xgb.npy")
-test_hgb = np.load(f"{DATA}/test_hgb.npy")
-test_nn = np.load(f"{DATA}/test_nn.npy")
+test_xgb = np.load(f"{SRC}/test_xgb.npy")
+test_hgb = np.load(f"{SRC}/test_hgb.npy")
+test_nn = np.load(f"{SRC}/test_nn.npy")
 test_ens = WEIGHTS[0] * test_xgb + WEIGHTS[1] * test_hgb + WEIGHTS[2] * test_nn
 test_adj = test_ens * MULTS
 test_adj = test_adj / test_adj.sum(axis=1, keepdims=True)
@@ -74,7 +76,7 @@ class PredictRequest(BaseModel):
 
 @app.get("/")
 def index():
-    return FileResponse(f"{DATA}/static/index.html")
+    return FileResponse(f"{SRC}/static/index.html")
 
 
 @app.get("/api/summary")

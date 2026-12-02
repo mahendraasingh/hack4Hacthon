@@ -1,9 +1,11 @@
+import os
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import f1_score, classification_report, confusion_matrix
 
-DATA = "d:/hack4hack"
+SRC = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(SRC), "data")
 train_df = pd.read_csv(f"{DATA}/train_machines.csv")
 test_df = pd.read_csv(f"{DATA}/test_machines.csv")
 sample_sub = pd.read_csv(f"{DATA}/sample_submission.csv")
@@ -12,13 +14,13 @@ CLASSES = sorted(train_df["label"].unique())
 cls_to_idx = {c: i for i, c in enumerate(CLASSES)}
 y = train_df["label"].map(cls_to_idx).values
 
-oof_xgb = np.load(f"{DATA}/oof_xgb.npy")
-oof_hgb = np.load(f"{DATA}/oof_hgb.npy")
-oof_nn = np.load(f"{DATA}/oof_nn.npy")
+oof_xgb = np.load(f"{SRC}/oof_xgb.npy")
+oof_hgb = np.load(f"{SRC}/oof_hgb.npy")
+oof_nn = np.load(f"{SRC}/oof_nn.npy")
 
-test_xgb = np.load(f"{DATA}/test_xgb.npy")
-test_hgb = np.load(f"{DATA}/test_hgb.npy")
-test_nn = np.load(f"{DATA}/test_nn.npy")
+test_xgb = np.load(f"{SRC}/test_xgb.npy")
+test_hgb = np.load(f"{SRC}/test_hgb.npy")
+test_nn = np.load(f"{SRC}/test_nn.npy")
 
 print(f"Individual 5-Fold OOF Macro-F1:")
 print(f"  XGBoost      : {f1_score(y, oof_xgb.argmax(1), average='macro'):.5f}")
@@ -90,7 +92,7 @@ sub = pd.DataFrame({
     "id": test_df["id"].values,
     "label": [CLASSES[i] for i in final_test_preds],
 })
-sub_path = f"{DATA}/submission.csv"
+sub_path = f"{SRC}/submission.csv"
 sub.to_csv(sub_path, index=False)
 
 # Strict verification
