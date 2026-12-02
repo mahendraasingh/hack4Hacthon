@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Factory Doctor — Vibration Fault Diagnosis</title>
+  <title>Factory Doctor — Vibration Fault Intelligence</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --panel: #131a26;
-      --border: #232e42;
+      --bg: #080c14;
+      --panel: #111827;
+      --panel2: #0d1320;
+      --border: #1f2a40;
       --text: #e6edf7;
       --muted: #8b9bb4;
       --accent: #38bdf8;
@@ -24,138 +25,285 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px;
+      padding: 18px 22px;
     }
-    .container { max-width: 1400px; margin: 0 auto; }
+    .container { max-width: 1460px; margin: 0 auto; }
     header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    header h1 { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    header h1 { font-size: 1.45rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
     .badge {
-      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3);
     }
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px; margin-bottom: 20px;
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.86rem; font-weight: 600;
+      transition: all 0.15s;
     }
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 10px; padding: 16px;
-    }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
-    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .tab-btn:hover { color: var(--text); border-color: #334566; }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: var(--accent); }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
 
-    .main-grid { display: grid; grid-template-columns: 420px 1fr; gap: 18px; }
-    @media (max-width: 1050px) { .main-grid { grid-template-columns: 1fr; } }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.55rem; font-weight: 700; margin-top: 3px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
-    .filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .main-grid { display: grid; grid-template-columns: 400px 1fr; gap: 16px; }
+    @media (max-width: 1080px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .filter-row { display: flex; gap: 8px; }
-    input, select {
-      width: 100%; background: #0d131d; color: var(--text); border: 1px solid var(--border);
-      border-radius: 6px; padding: 8px 10px; font-size: 0.85rem;
+    input[type="text"], input[type="number"], select {
+      width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 10px; font-size: 0.84rem;
     }
-    .machine-list { max-height: 600px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .chk-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
+    .machine-list { max-height: 680px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
     .machine-item {
-      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0f1520; cursor: pointer; transition: border-color 0.15s, background 0.15s;
-      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel2); cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     }
-    .machine-item:hover, .machine-item.active { border-color: var(--accent); background: #162032; }
-    .machine-id { font-weight: 600; font-size: 0.9rem; }
-    .machine-sub { font-size: 0.76rem; color: var(--muted); }
+    .machine-item:hover, .machine-item.active { border-color: var(--accent); background: #162236; }
+    .machine-id { font-weight: 600; font-size: 0.88rem; }
+    .machine-sub { font-size: 0.75rem; color: var(--muted); }
+
     .pill {
       font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
-      text-transform: uppercase; letter-spacing: 0.03em;
+      text-transform: uppercase; letter-spacing: 0.03em; display: inline-block;
     }
     .pill-healthy { background: rgba(34,197,94,0.15); color: var(--healthy); }
     .pill-imbalance { background: rgba(245,158,11,0.15); color: var(--imbalance); }
     .pill-misalignment { background: rgba(168,85,247,0.15); color: var(--misalignment); }
     .pill-bearing_fault { background: rgba(239,68,68,0.15); color: var(--bearing_fault); }
     .pill-looseness { background: rgba(236,72,153,0.15); color: var(--looseness); }
+    .pill-warn { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); margin-left: 6px; }
 
-    .detail-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
-    }
-    .meta-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px; margin-bottom: 16px;
-    }
-    .meta-box { background: #0d131d; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
-    .meta-box .k { font-size: 0.72rem; color: var(--muted); }
-    .meta-box .v { font-size: 0.92rem; font-weight: 600; }
+    .detail-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .meta-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+    .meta-box .k { font-size: 0.71rem; color: var(--muted); }
+    .meta-box .v { font-size: 0.9rem; font-weight: 600; }
 
-    .prob-bars { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 14px 0 8px; }
+    .phys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .phys-card {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px;
+      border-left: 3px solid var(--healthy);
+    }
+    .phys-card.elevated { border-left-color: var(--imbalance); }
+    .phys-card.critical { border-left-color: var(--bearing_fault); }
+    .phys-name { font-size: 0.74rem; color: var(--muted); }
+    .phys-val { font-size: 0.84rem; font-weight: 600; margin-top: 2px; }
+
+    .prob-bars { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
     .prob-row { display: grid; grid-template-columns: 120px 1fr 56px; align-items: center; gap: 10px; font-size: 0.82rem; }
-    .bar-bg { background: #0d131d; height: 10px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-bg { background: var(--panel2); height: 9px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
 
-    .charts { display: flex; flex-direction: column; gap: 14px; }
-    .chart-box { background: #0d131d; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-    .chart-title { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
-    canvas { width: 100%; height: 150px; display: block; }
+    .charts { display: flex; flex-direction: column; gap: 12px; }
+    .chart-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 11px; }
+    .chart-title { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    canvas { width: 100%; height: 145px; display: block; }
+
+    .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
+
+    .sim-grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; }
+    @media (max-width: 1000px) { .sim-grid { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .btn-primary {
+      width: 100%; background: var(--accent); color: #06101c; border: none; border-radius: 8px;
+      padding: 10px 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-top: 6px;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>🩺⚙️ Factory Doctor <span class="badge">5-Fold Ensemble · 0.96857 OOF Macro-F1</span></h1>
-      <div class="kpi-sub" id="totalInfo">Loading dataset...</div>
+      <h1>🩺⚙️ Factory Doctor <span class="badge">Ensemble 0.96857 OOF Macro-F1</span></h1>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('inspector', this)">Machine Inspector</button>
+        <button class="tab-btn" onclick="switchTab('analytics', this)">Fleet Analytics</button>
+        <button class="tab-btn" onclick="switchTab('simulator', this)">Live Fault Simulator</button>
+      </div>
     </header>
 
     <div class="kpi-grid" id="kpiGrid"></div>
 
-    <div class="main-grid">
-      <div class="card">
-        <div class="filters">
-          <input id="searchId" type="text" placeholder="Search Machine ID (e.g. FX7952652)..." />
-          <div class="filter-row">
-            <select id="filterLabel">
-              <option value="">All Predictions</option>
-              <option value="healthy">healthy</option>
-              <option value="imbalance">imbalance</option>
-              <option value="misalignment">misalignment</option>
-              <option value="bearing_fault">bearing_fault</option>
-              <option value="looseness">looseness</option>
+    <!-- TAB 1: MACHINE INSPECTOR -->
+    <div id="tab-inspector" class="tab-view active">
+      <div class="main-grid">
+        <div class="card">
+          <div class="filters">
+            <input id="searchId" type="text" placeholder="Search Machine ID (e.g. FX7952652)..." />
+            <div class="filter-row">
+              <select id="filterLabel">
+                <option value="">All Predictions</option>
+                <option value="healthy">healthy</option>
+                <option value="imbalance">imbalance</option>
+                <option value="misalignment">misalignment</option>
+                <option value="bearing_fault">bearing_fault</option>
+                <option value="looseness">looseness</option>
+              </select>
+              <select id="filterType">
+                <option value="">All Types</option>
+                <option value="pump">pump</option>
+                <option value="fan">fan</option>
+                <option value="compressor">compressor</option>
+                <option value="conveyor_motor">conveyor_motor</option>
+              </select>
+            </div>
+            <div class="filter-row">
+              <select id="filterMount">
+                <option value="">All Sensor Mounts</option>
+                <option value="bearing_housing">bearing_housing</option>
+                <option value="motor_base">motor_base</option>
+              </select>
+            </div>
+            <label class="chk-row">
+              <input type="checkbox" id="filterUncertain" />
+              <span>Show Uncertain / Model-Disagreement Queue Only</span>
+            </label>
+          </div>
+          <div class="kpi-sub" id="listCount" style="margin-bottom: 8px;"></div>
+          <div class="machine-list" id="machineList"></div>
+        </div>
+
+        <div class="card">
+          <div class="detail-header">
+            <div>
+              <h2 id="dId">Select a machine</h2>
+              <div class="kpi-sub" id="dSub"></div>
+            </div>
+            <div id="dPredPill"></div>
+          </div>
+          <div class="meta-grid" id="metaGrid"></div>
+          <div class="section-title">Physics-Based Diagnostic Indicators</div>
+          <div class="phys-grid" id="physGrid"></div>
+          <div class="section-title">Ensemble & Per-Model Probabilities</div>
+          <div class="prob-bars" id="probBars"></div>
+          <div class="charts">
+            <div class="chart-box">
+              <div class="chart-title"><span>Time-Domain Waveform (first 0.25s, in g)</span></div>
+              <canvas id="waveCanvas" width="840" height="145"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title"><span>Hann-Windowed FFT Spectrum (0–500 Hz)</span><span id="specMarkers"></span></div>
+              <canvas id="specCanvas" width="840" height="145"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title"><span>400–1000 Hz Bandpass Envelope Spectrum (0–300 Hz)</span><span id="envMarkers"></span></div>
+              <canvas id="envCanvas" width="840" height="145"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: FLEET ANALYTICS -->
+    <div id="tab-analytics" class="tab-view">
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="section-title" style="margin-top:0">5-Fold Cross-Validation Benchmarks</div>
+          <table id="cvTable"></table>
+          <div class="section-title">Per-Class F1 Scores (Ensemble OOF)</div>
+          <div class="prob-bars" id="classF1Bars"></div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="margin-top:0">Test Set Faults by Machine Type</div>
+          <table id="typeTable"></table>
+          <div class="section-title">Test Set Faults by Sensor Mount</div>
+          <table id="mountTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LIVE FAULT SIMULATOR -->
+    <div id="tab-simulator" class="tab-view">
+      <div class="sim-grid">
+        <div class="card">
+          <div class="section-title" style="margin-top:0">Synthesize 2,048 Hz Signal & Diagnose Live</div>
+          <div class="form-group">
+            <label>Injected Fault Type</label>
+            <select id="simFault">
+              <option value="bearing_fault">bearing_fault (high-freq knocks)</option>
+              <option value="imbalance">imbalance (strong 1X sine)</option>
+              <option value="misalignment">misalignment (strong 2X + 3X)</option>
+              <option value="looseness">looseness (harmonics + half-orders)</option>
+              <option value="healthy">healthy (normal hum & noise)</option>
             </select>
-            <select id="filterType">
-              <option value="">All Machine Types</option>
-              <option value="pump">pump</option>
+          </div>
+          <div class="form-group">
+            <label>Machine Type</label>
+            <select id="simType">
               <option value="fan">fan</option>
+              <option value="pump">pump</option>
               <option value="compressor">compressor</option>
               <option value="conveyor_motor">conveyor_motor</option>
             </select>
           </div>
+          <div class="form-group">
+            <label>RPM (<span id="simRpmVal">1500</span> rpm · 1X = <span id="simHzVal">25.0</span> Hz)</label>
+            <input type="range" id="simRpm" min="700" max="3600" value="1500" oninput="document.getElementById('simRpmVal').textContent=this.value;document.getElementById('simHzVal').textContent=(this.value/60).toFixed(1);" />
+          </div>
+          <div class="form-group">
+            <label>Bearing Model</label>
+            <select id="simBearing">
+              <option value="6205">6205</option>
+              <option value="6206">6206</option>
+              <option value="6305">6305</option>
+              <option value="6308">6308</option>
+              <option value="NU206">NU206</option>
+              <option value="22310">22310</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sensor Mount</label>
+            <select id="simMount">
+              <option value="bearing_housing">bearing_housing</option>
+              <option value="motor_base">motor_base</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fault Severity (<span id="simSevVal">1.0</span>x)</label>
+            <input type="range" id="simSev" min="0.3" max="2.0" step="0.1" value="1.0" oninput="document.getElementById('simSevVal').textContent=this.value;" />
+          </div>
+          <button class="btn-primary" onclick="runSimulator()">Synthesize & Run Live XGBoost</button>
         </div>
-        <div class="kpi-sub" id="listCount" style="margin-bottom: 8px;"></div>
-        <div class="machine-list" id="machineList"></div>
-      </div>
 
-      <div class="card" id="detailPanel">
-        <div class="detail-header">
-          <div>
-            <h2 id="dId">Select a machine</h2>
-            <div class="kpi-sub" id="dSub"></div>
+        <div class="card">
+          <div class="detail-header">
+            <div>
+              <h2>Live Model Diagnosis</h2>
+              <div class="kpi-sub" id="simSub">Click "Synthesize & Run Live XGBoost" to run real-time feature extraction & prediction</div>
+            </div>
+            <div id="simPredPill"></div>
           </div>
-          <div id="dPredPill"></div>
-        </div>
-        <div class="meta-grid" id="metaGrid"></div>
-        <div class="prob-bars" id="probBars"></div>
-        <div class="charts">
-          <div class="chart-box">
-            <div class="chart-title"><span>Time-Domain Waveform (first 0.25s, in g)</span><span id="waveInfo"></span></div>
-            <canvas id="waveCanvas" width="820" height="150"></canvas>
-          </div>
-          <div class="chart-box">
-            <div class="chart-title"><span>Hann-Windowed FFT Spectrum (0–500 Hz)</span><span id="specMarkers"></span></div>
-            <canvas id="specCanvas" width="820" height="150"></canvas>
-          </div>
-          <div class="chart-box">
-            <div class="chart-title"><span>400–1000 Hz Bandpass Envelope Spectrum (0–300 Hz)</span><span id="envMarkers"></span></div>
-            <canvas id="envCanvas" width="820" height="150"></canvas>
+          <div class="phys-grid" id="simPhysGrid"></div>
+          <div class="prob-bars" id="simProbBars"></div>
+          <div class="charts">
+            <div class="chart-box">
+              <div class="chart-title"><span>Live Waveform (0.25s)</span></div>
+              <canvas id="simWaveCanvas" width="840" height="145"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title"><span>Live FFT Spectrum (0–500 Hz)</span><span id="simSpecMarkers"></span></div>
+              <canvas id="simSpecCanvas" width="840" height="145"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title"><span>Live 400–1000 Hz Envelope Spectrum</span><span id="simEnvMarkers"></span></div>
+              <canvas id="simEnvCanvas" width="840" height="145"></canvas>
+            </div>
           </div>
         </div>
       </div>
@@ -172,32 +320,68 @@
     };
     let selectedIdx = 0;
 
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-${name}`).classList.add('active');
+      btn.classList.add('active');
+    }
+
     async function loadSummary() {
       const res = await fetch('/api/summary');
       const data = await res.json();
-      document.getElementById('totalInfo').textContent = `${data.total_test_machines.toLocaleString()} Test Machines · Live Ensemble Predictions`;
       const kpi = document.getElementById('kpiGrid');
       kpi.innerHTML = `
         <div class="card">
-          <div class="kpi-label">Ensemble 5-Fold OOF F1</div>
+          <div class="kpi-label">Ensemble OOF Macro-F1</div>
           <div class="kpi-val" style="color: var(--accent)">${data.cv_scores['Ensemble (Blended + Tuned)'].toFixed(5)}</div>
-          <div class="kpi-sub">XGB 0.9670 · HGB 0.9659 · NN 0.9626</div>
+          <div class="kpi-sub">${data.total_test_machines.toLocaleString()} test machines</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Review / Uncertain Queue</div>
+          <div class="kpi-val" style="color: var(--imbalance)">${data.uncertain_count.toLocaleString()}</div>
+          <div class="kpi-sub">${data.disagree_count} model disagreements</div>
         </div>
         ${Object.entries(data.class_counts).map(([cls, cnt]) => `
           <div class="card">
             <div class="kpi-label">${cls}</div>
             <div class="kpi-val" style="color: ${COLORS[cls]}">${cnt.toLocaleString()}</div>
-            <div class="kpi-sub">${((cnt / data.total_test_machines) * 100).toFixed(1)}% of test set</div>
+            <div class="kpi-sub">${((cnt / data.total_test_machines) * 100).toFixed(1)}% of fleet</div>
           </div>
         `).join('')}
       `;
+
+      document.getElementById('cvTable').innerHTML = `
+        <tr><th>Model</th><th>5-Fold OOF Macro-F1</th></tr>
+        ${Object.entries(data.cv_scores).map(([m, s]) => `<tr><td>${m}</td><td><b>${s.toFixed(5)}</b></td></tr>`).join('')}
+      `;
+
+      document.getElementById('classF1Bars').innerHTML = Object.entries(data.per_class_f1).map(([cls, s]) => `
+        <div class="prob-row">
+          <span>${cls}</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:${(s*100).toFixed(1)}%;background:${COLORS[cls]}"></div></div>
+          <span style="text-align:right">${s.toFixed(4)}</span>
+        </div>
+      `).join('');
+
+      const classes = Object.keys(COLORS);
+      const renderCross = (obj, elId) => {
+        document.getElementById(elId).innerHTML = `
+          <tr><th>Group</th>${classes.map(c => `<th>${c.slice(0,5)}</th>`).join('')}</tr>
+          ${Object.entries(obj).map(([g, row]) => `<tr><td><b>${g}</b></td>${classes.map(c => `<td>${row[c] || 0}</td>`).join('')}</tr>`).join('')}
+        `;
+      };
+      renderCross(data.by_machine_type, 'typeTable');
+      renderCross(data.by_sensor_mount, 'mountTable');
     }
 
     async function loadMachines() {
       const q = document.getElementById('searchId').value;
       const label = document.getElementById('filterLabel').value;
       const machine_type = document.getElementById('filterType').value;
-      const params = new URLSearchParams({ q, label, machine_type, limit: 60 });
+      const sensor_mount = document.getElementById('filterMount').value;
+      const uncertain_only = document.getElementById('filterUncertain').checked;
+      const params = new URLSearchParams({ q, label, machine_type, sensor_mount, uncertain_only, limit: 60 });
       const res = await fetch(`/api/machines?${params}`);
       const data = await res.json();
       document.getElementById('listCount').textContent = `Showing ${data.items.length} of ${data.total.toLocaleString()} machines`;
@@ -205,7 +389,7 @@
       list.innerHTML = data.items.map(m => `
         <div class="machine-item ${m.idx === selectedIdx ? 'active' : ''}" onclick="selectMachine(${m.idx})">
           <div>
-            <div class="machine-id">${m.id}</div>
+            <div class="machine-id">${m.id} ${m.disagree ? '<span style="color:#fbbf24" title="Models disagree">⚠</span>' : ''}</div>
             <div class="machine-sub">${m.machine_type} · ${m.rpm} rpm · ${m.sensor_mount}</div>
           </div>
           <div style="text-align:right">
@@ -224,23 +408,18 @@
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
       ctx.clearRect(0, 0, W, H);
-
       const pad = 8;
       const minV = Math.min(...data, 0);
       const maxV = Math.max(...data, 1e-5);
       const range = maxV - minV || 1;
 
-      // Markers
       markers.forEach(mk => {
         if (mk.x >= 0 && mk.x < data.length) {
           const px = (mk.x / (data.length - 1)) * (W - 2 * pad) + pad;
           ctx.strokeStyle = mk.color;
           ctx.setLineDash([4, 4]);
           ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(px, pad);
-          ctx.lineTo(px, H - pad);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(px, pad); ctx.lineTo(px, H - pad); ctx.stroke();
           ctx.setLineDash([]);
           ctx.fillStyle = mk.color;
           ctx.font = '11px Inter, sans-serif';
@@ -248,29 +427,38 @@
         }
       });
 
-      // Line
       ctx.strokeStyle = color;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       data.forEach((v, i) => {
         const px = (i / (data.length - 1)) * (W - 2 * pad) + pad;
         const py = H - pad - ((v - minV) / range) * (H - 2 * pad);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       });
       ctx.stroke();
     }
 
+    function renderPhysics(elId, indicators) {
+      document.getElementById(elId).innerHTML = indicators.map(ind => `
+        <div class="phys-card ${ind.status}">
+          <div class="phys-name">${ind.name}</div>
+          <div class="phys-val">${ind.value}</div>
+        </div>
+      `).join('');
+    }
+
     async function selectMachine(idx) {
       selectedIdx = idx;
-      document.querySelectorAll('.machine-item').forEach(el => el.classList.remove('active'));
       const res = await fetch(`/api/machine/${idx}`);
       const d = await res.json();
       const m = d.meta;
 
       document.getElementById('dId').textContent = `${m.id} (#${m.idx})`;
       document.getElementById('dSub').textContent = `${m.machine_type} · ${m.rpm} rpm (${m.f1_hz} Hz) · ${m.sensor_mount}`;
-      document.getElementById('dPredPill').innerHTML = `<span class="pill pill-${m.pred_label}" style="font-size:0.9rem;padding:6px 14px;">${m.pred_label} (${(m.confidence*100).toFixed(1)}%)</span>`;
+      document.getElementById('dPredPill').innerHTML = `
+        <span class="pill pill-${m.pred_label}" style="font-size:0.88rem;padding:6px 13px;">${m.pred_label} (${(m.confidence*100).toFixed(1)}%)</span>
+        ${m.disagree ? '<span class="pill pill-warn">Model Disagreement</span>' : ''}
+      `;
 
       document.getElementById('metaGrid').innerHTML = [
         ['Bearing', m.bearing_model],
@@ -281,8 +469,9 @@
         ['1X / 2X', `${d.markers['1X']} / ${d.markers['2X']} Hz`],
       ].map(([k, v]) => `<div class="meta-box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
 
-      const probs = d.probs.ensemble;
-      document.getElementById('probBars').innerHTML = Object.entries(probs)
+      renderPhysics('physGrid', d.physics.indicators);
+
+      document.getElementById('probBars').innerHTML = Object.entries(d.probs.ensemble)
         .sort((a, b) => b[1] - a[1])
         .map(([cls, p]) => `
           <div class="prob-row">
@@ -293,11 +482,13 @@
         `).join('');
 
       drawLineChart('waveCanvas', d.waveform, '#38bdf8');
-      document.getElementById('specMarkers').textContent = `1X=${d.markers['1X']}Hz · 2X=${d.markers['2X']}Hz · 3X=${d.markers['3X']}Hz`;
+      document.getElementById('specMarkers').textContent = `1X=${d.markers['1X']}Hz · 2X=${d.markers['2X']}Hz · 3X=${d.markers['3X']}Hz · 50/100Hz hum`;
       drawLineChart('specCanvas', d.spectrum, '#e2e8f0', [
         { x: d.markers['1X'], label: '1X', color: '#f59e0b' },
         { x: d.markers['2X'], label: '2X', color: '#a855f7' },
         { x: d.markers['3X'], label: '3X', color: '#ec4899' },
+        { x: 50, label: '50Hz', color: '#64748b' },
+        { x: 100, label: '100Hz', color: '#64748b' },
       ]);
       document.getElementById('envMarkers').textContent = `BPFO=${d.markers.bpfo}Hz · BPFI=${d.markers.bpfi}Hz · 2×BSF=${d.markers.bsf2}Hz`;
       drawLineChart('envCanvas', d.env_spectrum, '#fb7185', [
@@ -307,13 +498,58 @@
       ]);
     }
 
+    async function runSimulator() {
+      const payload = {
+        fault_type: document.getElementById('simFault').value,
+        machine_type: document.getElementById('simType').value,
+        rpm: parseFloat(document.getElementById('simRpm').value),
+        bearing_model: document.getElementById('simBearing').value,
+        sensor_mount: document.getElementById('simMount').value,
+        severity: parseFloat(document.getElementById('simSev').value),
+      };
+      const res = await fetch('/api/simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const d = await res.json();
+      document.getElementById('simSub').textContent = `Injected: ${d.injected_fault} | Live XGBoost Inference Complete`;
+      document.getElementById('simPredPill').innerHTML = `<span class="pill pill-${d.pred_label}" style="font-size:0.88rem;padding:6px 13px;">${d.pred_label} (${(d.confidence*100).toFixed(1)}%)</span>`;
+      renderPhysics('simPhysGrid', d.physics.indicators);
+      document.getElementById('simProbBars').innerHTML = Object.entries(d.probs)
+        .sort((a, b) => b[1] - a[1])
+        .map(([cls, p]) => `
+          <div class="prob-row">
+            <span>${cls}</span>
+            <div class="bar-bg"><div class="bar-fill" style="width:${(p*100).toFixed(1)}%;background:${COLORS[cls]}"></div></div>
+            <span style="text-align:right">${(p*100).toFixed(1)}%</span>
+          </div>
+        `).join('');
+
+      drawLineChart('simWaveCanvas', d.waveform, '#38bdf8');
+      document.getElementById('simSpecMarkers').textContent = `1X=${d.markers['1X']}Hz · 2X=${d.markers['2X']}Hz · 3X=${d.markers['3X']}Hz`;
+      drawLineChart('simSpecCanvas', d.spectrum, '#e2e8f0', [
+        { x: d.markers['1X'], label: '1X', color: '#f59e0b' },
+        { x: d.markers['2X'], label: '2X', color: '#a855f7' },
+        { x: d.markers['3X'], label: '3X', color: '#ec4899' },
+      ]);
+      document.getElementById('simEnvMarkers').textContent = `BPFO=${d.markers.bpfo}Hz · BPFI=${d.markers.bpfi}Hz · 2×BSF=${d.markers.bsf2}Hz`;
+      drawLineChart('simEnvCanvas', d.env_spectrum, '#fb7185', [
+        { x: d.markers.bpfo, label: 'BPFO', color: '#ef4444' },
+        { x: d.markers.bpfi, label: 'BPFI', color: '#f97316' },
+        { x: d.markers.bsf2, label: '2×BSF', color: '#eab308' },
+      ]);
+    }
+
     document.getElementById('searchId').addEventListener('input', loadMachines);
     document.getElementById('filterLabel').addEventListener('change', loadMachines);
     document.getElementById('filterType').addEventListener('change', loadMachines);
+    document.getElementById('filterMount').addEventListener('change', loadMachines);
+    document.getElementById('filterUncertain').addEventListener('change', loadMachines);
 
     loadSummary();
     loadMachines().then(() => selectMachine(0));
+    runSimulator();
   </script>
 </body>
 </html>
-
