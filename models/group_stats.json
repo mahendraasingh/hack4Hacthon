@@ -1,0 +1,705 @@
+{
+  "norm_cols": [
+    "rms",
+    "peak",
+    "crest",
+    "kurtosis",
+    "ord_1_0_amp",
+    "ord_2_0_amp",
+    "ord_3_0_amp",
+    "sum_4x_10x",
+    "sum_half_orders",
+    "bp_rms",
+    "env_rms",
+    "env_bearing_max_amp",
+    "temperature_c"
+  ],
+  "stats": {
+    "rms": {
+      "compressor_bearing_housing": {
+        "mean": 0.06882075220346451,
+        "std": 0.046562818569898606
+      },
+      "compressor_motor_base": {
+        "mean": 0.06430287659168243,
+        "std": 0.045679995549678803
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.098362036049366,
+        "std": 0.0694306881556511
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.09766541421413422,
+        "std": 0.06584023101425171
+      },
+      "fan_bearing_housing": {
+        "mean": 0.1143476739525795,
+        "std": 0.07765574170446396
+      },
+      "fan_motor_base": {
+        "mean": 0.10829237103462219,
+        "std": 0.07249423278665543
+      },
+      "pump_bearing_housing": {
+        "mean": 0.08338828384876251,
+        "std": 0.05662135942077637
+      },
+      "pump_motor_base": {
+        "mean": 0.079894058406353,
+        "std": 0.05300928441977501
+      }
+    },
+    "peak": {
+      "compressor_bearing_housing": {
+        "mean": 0.1686161458492279,
+        "std": 0.10330800874328613
+      },
+      "compressor_motor_base": {
+        "mean": 0.1625385731458664,
+        "std": 0.08973638875579834
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.2544068992137909,
+        "std": 0.15814012451267243
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.25126296281814575,
+        "std": 0.13298797769641876
+      },
+      "fan_bearing_housing": {
+        "mean": 0.2958786189556122,
+        "std": 0.17596328420734406
+      },
+      "fan_motor_base": {
+        "mean": 0.28651267290115356,
+        "std": 0.14981998665428162
+      },
+      "pump_bearing_housing": {
+        "mean": 0.2120968997478485,
+        "std": 0.1317376659641266
+      },
+      "pump_motor_base": {
+        "mean": 0.20814675092697144,
+        "std": 0.10888368798589707
+      }
+    },
+    "crest": {
+      "compressor_bearing_housing": {
+        "mean": 2.572699546813965,
+        "std": 0.5332817898521424
+      },
+      "compressor_motor_base": {
+        "mean": 2.709240198135376,
+        "std": 0.4946085677871704
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 2.756512403488159,
+        "std": 0.8496469722518921
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 2.7768075466156006,
+        "std": 0.6050849424133301
+      },
+      "fan_bearing_housing": {
+        "mean": 2.7454662322998047,
+        "std": 0.7569325433502198
+      },
+      "fan_motor_base": {
+        "mean": 2.833374500274658,
+        "std": 0.6156966553459168
+      },
+      "pump_bearing_housing": {
+        "mean": 2.670788288116455,
+        "std": 0.6320637927780152
+      },
+      "pump_motor_base": {
+        "mean": 2.777575969696045,
+        "std": 0.5424173937568665
+      }
+    },
+    "kurtosis": {
+      "compressor_bearing_housing": {
+        "mean": -0.6960375308990479,
+        "std": 0.5886865125427246
+      },
+      "compressor_motor_base": {
+        "mean": -0.6890326738357544,
+        "std": 0.44916768534278867
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": -0.45171594619750977,
+        "std": 1.1848890052566527
+      },
+      "conveyor_motor_motor_base": {
+        "mean": -0.6414903998374939,
+        "std": 0.519818054271698
+      },
+      "fan_bearing_housing": {
+        "mean": -0.5053666830062866,
+        "std": 1.0008190141448974
+      },
+      "fan_motor_base": {
+        "mean": -0.6076242923736572,
+        "std": 0.5287973747978211
+      },
+      "pump_bearing_housing": {
+        "mean": -0.5964682102203369,
+        "std": 0.7780054674873352
+      },
+      "pump_motor_base": {
+        "mean": -0.6372670531272888,
+        "std": 0.4772379861602783
+      }
+    },
+    "ord_1_0_amp": {
+      "compressor_bearing_housing": {
+        "mean": 0.06775863468647003,
+        "std": 0.058092241866350175
+      },
+      "compressor_motor_base": {
+        "mean": 0.06668489426374435,
+        "std": 0.05992715222930908
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.10213959217071533,
+        "std": 0.08973993523216248
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.10231095552444458,
+        "std": 0.08614344312047958
+      },
+      "fan_bearing_housing": {
+        "mean": 0.11772678047418594,
+        "std": 0.10101349814033508
+      },
+      "fan_motor_base": {
+        "mean": 0.1122671440243721,
+        "std": 0.09411218179559708
+      },
+      "pump_bearing_housing": {
+        "mean": 0.08338674157857895,
+        "std": 0.07140129966831207
+      },
+      "pump_motor_base": {
+        "mean": 0.08230104297399521,
+        "std": 0.07061669392681122
+      }
+    },
+    "ord_2_0_amp": {
+      "compressor_bearing_housing": {
+        "mean": 0.022371500730514526,
+        "std": 0.027441233156085015
+      },
+      "compressor_motor_base": {
+        "mean": 0.0208729300647974,
+        "std": 0.025656947625637055
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.02922806516289711,
+        "std": 0.04369968338108063
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.03066367097198963,
+        "std": 0.043884662670850755
+      },
+      "fan_bearing_housing": {
+        "mean": 0.03441551327705383,
+        "std": 0.04906992776489258
+      },
+      "fan_motor_base": {
+        "mean": 0.03176672011613846,
+        "std": 0.045627215636730195
+      },
+      "pump_bearing_housing": {
+        "mean": 0.02394915744662285,
+        "std": 0.034354606402873994
+      },
+      "pump_motor_base": {
+        "mean": 0.023822417482733727,
+        "std": 0.033607961369514466
+      }
+    },
+    "ord_3_0_amp": {
+      "compressor_bearing_housing": {
+        "mean": 0.013105892576277256,
+        "std": 0.016696313155651094
+      },
+      "compressor_motor_base": {
+        "mean": 0.01266586035490036,
+        "std": 0.01620469777083397
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.01850220561027527,
+        "std": 0.025591920820832254
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.019516801461577415,
+        "std": 0.02625878503715992
+      },
+      "fan_bearing_housing": {
+        "mean": 0.01743825152516365,
+        "std": 0.028041433302521707
+      },
+      "fan_motor_base": {
+        "mean": 0.016364965587854385,
+        "std": 0.026189824325799943
+      },
+      "pump_bearing_housing": {
+        "mean": 0.012358158826828003,
+        "std": 0.020283318815588952
+      },
+      "pump_motor_base": {
+        "mean": 0.012607293203473091,
+        "std": 0.01974662928080559
+      }
+    },
+    "sum_4x_10x": {
+      "compressor_bearing_housing": {
+        "mean": 0.019012976437807083,
+        "std": 0.020160153267741204
+      },
+      "compressor_motor_base": {
+        "mean": 0.019999222829937935,
+        "std": 0.017316065488219262
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.03612750768661499,
+        "std": 0.028108535094022752
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.03956213593482971,
+        "std": 0.028281612081289292
+      },
+      "fan_bearing_housing": {
+        "mean": 0.042203210294246674,
+        "std": 0.03369558392262459
+      },
+      "fan_motor_base": {
+        "mean": 0.04508340358734131,
+        "std": 0.033587956560611726
+      },
+      "pump_bearing_housing": {
+        "mean": 0.032262325286865234,
+        "std": 0.02264707697725296
+      },
+      "pump_motor_base": {
+        "mean": 0.0347345769405365,
+        "std": 0.023001236600637437
+      }
+    },
+    "sum_half_orders": {
+      "compressor_bearing_housing": {
+        "mean": 0.008208689279854298,
+        "std": 0.011444100869655608
+      },
+      "compressor_motor_base": {
+        "mean": 0.009784866124391556,
+        "std": 0.01082842866128683
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.013484100811183453,
+        "std": 0.016304496435284616
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.015694787725806236,
+        "std": 0.015139949267566203
+      },
+      "fan_bearing_housing": {
+        "mean": 0.01713540591299534,
+        "std": 0.02148886187171936
+      },
+      "fan_motor_base": {
+        "mean": 0.019307630136609077,
+        "std": 0.019247460869908334
+      },
+      "pump_bearing_housing": {
+        "mean": 0.011513167060911655,
+        "std": 0.013807649483740329
+      },
+      "pump_motor_base": {
+        "mean": 0.013515659607946873,
+        "std": 0.014174469506204128
+      }
+    },
+    "bp_rms": {
+      "compressor_bearing_housing": {
+        "mean": 0.01866644062101841,
+        "std": 0.027715334428310395
+      },
+      "compressor_motor_base": {
+        "mean": 0.017055653035640717,
+        "std": 0.014445924890995025
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.0219851303845644,
+        "std": 0.02653605839407444
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.022629881277680397,
+        "std": 0.014124426750302314
+      },
+      "fan_bearing_housing": {
+        "mean": 0.026561623439192772,
+        "std": 0.03301777852869034
+      },
+      "fan_motor_base": {
+        "mean": 0.02751946449279785,
+        "std": 0.0183948704431057
+      },
+      "pump_bearing_housing": {
+        "mean": 0.021863805130124092,
+        "std": 0.031154162941336633
+      },
+      "pump_motor_base": {
+        "mean": 0.02087225578725338,
+        "std": 0.01581053598022461
+      }
+    },
+    "env_rms": {
+      "compressor_bearing_housing": {
+        "mean": 0.012115366756916046,
+        "std": 0.017451209707021714
+      },
+      "compressor_motor_base": {
+        "mean": 0.010957865044474602,
+        "std": 0.008602411245763301
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.017583761364221573,
+        "std": 0.02530000148510933
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.01580692268908024,
+        "std": 0.011601345373153686
+      },
+      "fan_bearing_housing": {
+        "mean": 0.02048490382730961,
+        "std": 0.029050409553408624
+      },
+      "fan_motor_base": {
+        "mean": 0.019355157390236855,
+        "std": 0.014973170814871787
+      },
+      "pump_bearing_housing": {
+        "mean": 0.015377781353890896,
+        "std": 0.022384447736501695
+      },
+      "pump_motor_base": {
+        "mean": 0.014034882187843323,
+        "std": 0.01100200204348564
+      }
+    },
+    "env_bearing_max_amp": {
+      "compressor_bearing_housing": {
+        "mean": 0.006409705616533756,
+        "std": 0.016864377764821054
+      },
+      "compressor_motor_base": {
+        "mean": 0.0036666414234787226,
+        "std": 0.007868738604545593
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 0.010705020278692245,
+        "std": 0.02640355354344845
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 0.005456092301756144,
+        "std": 0.010573911240160465
+      },
+      "fan_bearing_housing": {
+        "mean": 0.012262077070772648,
+        "std": 0.030001362545251847
+      },
+      "fan_motor_base": {
+        "mean": 0.007647723890841007,
+        "std": 0.015099256058990955
+      },
+      "pump_bearing_housing": {
+        "mean": 0.009212836623191833,
+        "std": 0.022808130590081216
+      },
+      "pump_motor_base": {
+        "mean": 0.005305666010826826,
+        "std": 0.010627381263136863
+      }
+    },
+    "temperature_c": {
+      "compressor_bearing_housing": {
+        "mean": 45.805912017822266,
+        "std": 6.949099587036133
+      },
+      "compressor_motor_base": {
+        "mean": 45.763675689697266,
+        "std": 7.035893963409424
+      },
+      "conveyor_motor_bearing_housing": {
+        "mean": 45.84988784790039,
+        "std": 7.04321913583374
+      },
+      "conveyor_motor_motor_base": {
+        "mean": 45.8958625793457,
+        "std": 6.92337803704834
+      },
+      "fan_bearing_housing": {
+        "mean": 45.86640548706055,
+        "std": 7.015162991119385
+      },
+      "fan_motor_base": {
+        "mean": 45.74747085571289,
+        "std": 7.154428528381348
+      },
+      "pump_bearing_housing": {
+        "mean": 45.96220397949219,
+        "std": 6.921049164367676
+      },
+      "pump_motor_base": {
+        "mean": 46.02452087402344,
+        "std": 7.072218464447022
+      }
+    }
+  },
+  "feature_names": [
+    "mean_raw",
+    "rms",
+    "peak",
+    "ptp",
+    "crest",
+    "shape_factor",
+    "impulse_factor",
+    "clearance_factor",
+    "kurtosis",
+    "skew",
+    "p01",
+    "p05",
+    "p10",
+    "p25",
+    "p50",
+    "p75",
+    "p90",
+    "p95",
+    "p99",
+    "pos_neg_rms_ratio",
+    "pos_neg_rms_diff",
+    "pos_neg_peak_ratio",
+    "p99_plus_p01",
+    "p95_plus_p05",
+    "abs_p99_plus_p01_norm",
+    "frac_gt_2std",
+    "frac_lt_2std",
+    "frac_gt_3std",
+    "dx_rms",
+    "dx_rms_ratio",
+    "dx_kurtosis",
+    "log_total_power",
+    "log_band_0_10",
+    "frac_band_0_10",
+    "log_band_10_20",
+    "frac_band_10_20",
+    "log_band_20_35",
+    "frac_band_20_35",
+    "log_band_35_45",
+    "frac_band_35_45",
+    "log_band_45_55",
+    "frac_band_45_55",
+    "log_band_55_70",
+    "frac_band_55_70",
+    "log_band_70_95",
+    "frac_band_70_95",
+    "log_band_95_105",
+    "frac_band_95_105",
+    "log_band_105_150",
+    "frac_band_105_150",
+    "log_band_150_200",
+    "frac_band_150_200",
+    "log_band_200_300",
+    "frac_band_200_300",
+    "log_band_300_400",
+    "frac_band_300_400",
+    "log_band_400_500",
+    "frac_band_400_500",
+    "log_band_500_600",
+    "frac_band_500_600",
+    "log_band_600_700",
+    "frac_band_600_700",
+    "log_band_700_800",
+    "frac_band_700_800",
+    "log_band_800_900",
+    "frac_band_800_900",
+    "log_band_900_1025",
+    "frac_band_900_1025",
+    "spec_centroid",
+    "spec_entropy",
+    "spec_flatness",
+    "hf_400_1000_frac",
+    "hf_500_900_frac",
+    "hf_peak",
+    "amp_50hz",
+    "amp_100hz",
+    "f1_hz",
+    "dist_1x_50",
+    "dist_2x_50",
+    "dist_2x_100",
+    "dist_3x_100",
+    "ord_0_5_amp",
+    "ord_0_5_snr",
+    "ord_0_5_log",
+    "ord_0_5_rms_frac",
+    "ord_1_5_amp",
+    "ord_1_5_snr",
+    "ord_1_5_log",
+    "ord_1_5_rms_frac",
+    "ord_2_5_amp",
+    "ord_2_5_snr",
+    "ord_2_5_log",
+    "ord_2_5_rms_frac",
+    "ord_3_5_amp",
+    "ord_3_5_snr",
+    "ord_3_5_log",
+    "ord_3_5_rms_frac",
+    "ord_4_5_amp",
+    "ord_4_5_snr",
+    "ord_4_5_log",
+    "ord_4_5_rms_frac",
+    "ord_1_0_amp",
+    "ord_1_0_snr",
+    "ord_1_0_log",
+    "ord_1_0_rms_frac",
+    "ord_2_0_amp",
+    "ord_2_0_snr",
+    "ord_2_0_log",
+    "ord_2_0_rms_frac",
+    "ord_3_0_amp",
+    "ord_3_0_snr",
+    "ord_3_0_log",
+    "ord_3_0_rms_frac",
+    "ord_4_0_amp",
+    "ord_4_0_snr",
+    "ord_4_0_log",
+    "ord_4_0_rms_frac",
+    "ord_5_0_amp",
+    "ord_5_0_snr",
+    "ord_5_0_log",
+    "ord_5_0_rms_frac",
+    "ord_6_0_amp",
+    "ord_6_0_snr",
+    "ord_6_0_log",
+    "ord_6_0_rms_frac",
+    "ord_7_0_amp",
+    "ord_7_0_snr",
+    "ord_7_0_log",
+    "ord_7_0_rms_frac",
+    "ord_8_0_amp",
+    "ord_8_0_snr",
+    "ord_8_0_log",
+    "ord_8_0_rms_frac",
+    "ord_9_0_amp",
+    "ord_9_0_snr",
+    "ord_9_0_log",
+    "ord_9_0_rms_frac",
+    "ord_10_0_amp",
+    "ord_10_0_snr",
+    "ord_10_0_log",
+    "ord_10_0_rms_frac",
+    "ratio_2x_1x",
+    "ratio_3x_1x",
+    "ratio_3x_2x",
+    "ratio_2x3x_1x",
+    "sum_3x_10x",
+    "sum_4x_10x",
+    "ratio_high_1x",
+    "ratio_high_1x2x",
+    "sum_half_orders",
+    "ratio_half_1x",
+    "half_snr_max",
+    "half_snr_mean",
+    "high_snr_mean",
+    "bp_rms",
+    "bp_peak",
+    "bp_crest",
+    "bp_kurtosis",
+    "bp_rms_ratio",
+    "env_mean",
+    "env_rms",
+    "env_max",
+    "env_crest",
+    "env_kurtosis",
+    "env_skew",
+    "env_p99_p50",
+    "env_chunk_max_min",
+    "env_chunk_max_med",
+    "env_chunk_max_ratio",
+    "env_chunk_rms_cv",
+    "env_chunk_rms_min",
+    "env_spec_max",
+    "env_bpfo_amp",
+    "env_bpfo_snr",
+    "env_bpfo_norm",
+    "env_bpfo2_amp",
+    "env_bpfo2_snr",
+    "env_bpfo2_norm",
+    "env_bpfi_amp",
+    "env_bpfi_snr",
+    "env_bpfi_norm",
+    "env_bpfi2_amp",
+    "env_bpfi2_snr",
+    "env_bpfi2_norm",
+    "env_bpfi_m1_amp",
+    "env_bpfi_m1_snr",
+    "env_bpfi_m1_norm",
+    "env_bpfi_p1_amp",
+    "env_bpfi_p1_snr",
+    "env_bpfi_p1_norm",
+    "env_bsf2_amp",
+    "env_bsf2_snr",
+    "env_bsf2_norm",
+    "env_bsf1_amp",
+    "env_bsf1_snr",
+    "env_bsf1_norm",
+    "env_ftf_amp",
+    "env_ftf_snr",
+    "env_ftf_norm",
+    "env_bearing_max_snr",
+    "env_bearing_sum_snr",
+    "env_bearing_max_amp",
+    "env_bearing_max_norm",
+    "env_1x_amp",
+    "env_1x_snr",
+    "env_2x_amp",
+    "env_2x_snr",
+    "rpm",
+    "load_pct",
+    "power_kw",
+    "age_years",
+    "temperature_c",
+    "motor_base",
+    "type_pump",
+    "type_fan",
+    "type_compressor",
+    "type_conveyor_motor",
+    "bm_6205",
+    "bm_6206",
+    "bm_6305",
+    "bm_6308",
+    "bm_NU206",
+    "bm_22310",
+    "bpfo_order",
+    "bpfi_order",
+    "bsf_order",
+    "ftf_order",
+    "temp_per_load",
+    "load_x_power",
+    "rms_grp_z",
+    "peak_grp_z",
+    "crest_grp_z",
+    "kurtosis_grp_z",
+    "ord_1_0_amp_grp_z",
+    "ord_2_0_amp_grp_z",
+    "ord_3_0_amp_grp_z",
+    "sum_4x_10x_grp_z",
+    "sum_half_orders_grp_z",
+    "bp_rms_grp_z",
+    "env_rms_grp_z",
+    "env_bearing_max_amp_grp_z",
+    "temperature_c_grp_z"
+  ]
+}
