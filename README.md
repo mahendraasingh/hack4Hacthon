@@ -141,3 +141,15 @@
 - `2026-06-28` (step 150): 0.55 XGB + 0.15 HGB + 0.30 NN reached 0.96752 OOF Macro-F1.
 - `2026-06-29` (step 152): Added /api/summary, /api/machines, and /api/machine/{idx}.
 - `2026-06-30` (step 153): Rendered 1X/2X/3X and BPFO/BPFI/2xBSF markers in canvas charts.
+
+## Architecture & Live Dashboard
+
+- **Models (5-Fold Stratified CV):**
+  - `XGBoost` (`train_xgb.py`): **0.96702** OOF Macro-F1
+  - `HistGradientBoosting` (`train_hgb.py`): **0.96593** OOF Macro-F1
+  - `OrderTabNet` (`train_nn.py`, PyTorch 1D-CNN over order-resampled spectra + Tabular MLP): **0.96256** OOF Macro-F1
+  - **Blended + Nested-CV Multiplier Tuned Ensemble** (`ensemble_and_submit.py`): **0.96857** OOF Macro-F1
+- **Live Inference & Physics Diagnostics (`inference.py`, `models/xgb_live.json`):**
+  - Real-time 242-feature extraction, group z-score normalization, XGBoost inference, and automated physics-based fault explanations (`1X`, `2X/1X`, `4X-10X` & half-orders, `400-1000 Hz` Hilbert envelope `BPFO/BPFI/2xBSF/FTF`, knock repeatability, and `50/100 Hz` hum check).
+- **Multi-Tab Web Dashboard (`app.py`, `static/index.html`):**
+  - Run `python app.py` and open `http://127.0.0.1:8000` for **Machine Inspector**, **Fleet Analytics**, and **Live Fault Simulator** (`/api/simulate`, `/api/predict`).
